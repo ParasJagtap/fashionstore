@@ -181,6 +181,73 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     };
 
+    const colorI18nMap = {
+      'Crimson Red': 'color.crimson',
+      'Midnight Blue': 'color.midnight',
+      'Emerald Green': 'color.emerald',
+      'Golden Glow': 'color.golden',
+      'Ivory': 'color.ivory',
+      'Black': 'color.black',
+      'Maroon': 'color.maroon',
+      'Royal Purple': 'color.purple',
+      'Rose Pink': 'color.rose',
+      'Champagne Gold': 'color.champagne',
+      'Sky Blue': 'color.skyblue',
+      'Teal': 'color.teal',
+      'Olive Green': 'color.olive',
+      'Silver': 'color.silver',
+      'Peach': 'color.peach',
+      'Beige': 'color.beige'
+    };
+
+    const buildColorFilters = (products) => {
+      const container = document.getElementById('colorFilterOptions');
+      if (!container) return;
+
+      const selected = new Set(
+        Array.from(container.querySelectorAll('input[type="checkbox"]:checked')).map(cb => cb.value)
+      );
+
+      const uniqueColors = Array.from(
+        new Set(
+          products
+            .map(p => (p.colorFamily || '').trim())
+            .filter(Boolean)
+        )
+      ).sort((a, b) => a.localeCompare(b));
+
+      if (uniqueColors.length === 0) return;
+
+      container.innerHTML = '';
+      uniqueColors.forEach(color => {
+        const label = document.createElement('label');
+        label.className = 'filter-label';
+
+        const input = document.createElement('input');
+        input.type = 'checkbox';
+        input.setAttribute('data-filter', 'colorFamily');
+        input.value = color;
+        if (selected.has(color)) input.checked = true;
+        input.addEventListener('change', renderProducts);
+
+        const span = document.createElement('span');
+        const i18nKey = colorI18nMap[color];
+        if (i18nKey) {
+          span.setAttribute('data-i18n', i18nKey);
+        }
+        span.textContent = color;
+
+        label.appendChild(input);
+        label.appendChild(document.createTextNode(' '));
+        label.appendChild(span);
+        container.appendChild(label);
+      });
+
+      if (typeof window.applyTranslations === 'function') {
+        window.applyTranslations(document.documentElement.lang || 'en');
+      }
+    };
+
     const renderProducts = () => {
       // 1. Gather active filters
       const activeFilters = {
@@ -189,7 +256,7 @@ document.addEventListener('DOMContentLoaded', () => {
         pattern: []
       };
       
-      filterCheckboxes.forEach(cb => {
+      document.querySelectorAll('input[type="checkbox"][data-filter]').forEach(cb => {
         if (cb.checked) {
           activeFilters[cb.getAttribute('data-filter')].push(cb.value);
         }
@@ -504,6 +571,7 @@ document.addEventListener('DOMContentLoaded', () => {
       .then(res => res.json())
       .then(products => {
         allProducts = products;
+        buildColorFilters(products);
         renderProducts();
       })
       .catch(err => {

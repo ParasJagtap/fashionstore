@@ -751,7 +751,19 @@
                   <option value="Golden Glow">Golden Glow</option>
                   <option value="Ivory">Ivory</option>
                   <option value="Black">Black</option>
+                  <option value="Maroon">Maroon</option>
+                  <option value="Royal Purple">Royal Purple</option>
+                  <option value="Rose Pink">Rose Pink</option>
+                  <option value="Champagne Gold">Champagne Gold</option>
+                  <option value="Sky Blue">Sky Blue</option>
+                  <option value="Teal">Teal</option>
+                  <option value="Olive Green">Olive Green</option>
+                  <option value="Silver">Silver</option>
+                  <option value="Peach">Peach</option>
+                  <option value="Beige">Beige</option>
+                  <option value="__custom__">+ Other / Custom Color...</option>
                 </select>
+                <input type="text" id="customColorFamily" placeholder="Enter custom color (e.g. Burgundy)" style="display: none; margin-top: 8px;">
               </div>
             </div>
 
@@ -845,6 +857,6 @@
   <!-- Toast Notification System -->
   <div class="toast-container" id="toastContainer"></div>
 
-  <script src="/admin.js?v=21"></script>
+  <script src="/admin.js?v=22"></script>
 </body>
 </html>

@@ -97,19 +97,35 @@ const sendEmailNotification = async (enquiry) => {
 // Basic Auth Middleware
 const auth = (req, res, next) => {
     const authHeader = req.headers.authorization;
-    if (!authHeader) {
+    if (!authHeader || !authHeader.startsWith('Basic ')) {
         res.setHeader('WWW-Authenticate', 'Basic realm="Admin Portal"');
         return res.status(401).send('Authentication required');
     }
 
-    const credentials = Buffer.from(authHeader.split(' ')[1], 'base64').toString().split(':');
-    const user = credentials[0];
-    const pass = credentials[1];
+    const decoded = Buffer.from(authHeader.slice(6), 'base64').toString();
+    const sepIndex = decoded.indexOf(':');
+    const user = sepIndex !== -1 ? decoded.slice(0, sepIndex) : decoded;
+    const pass = sepIndex !== -1 ? decoded.slice(sepIndex + 1) : '';
 
-    const expectedUser = process.env.ADMIN_USER || 'admin';
-    const expectedPass = process.env.ADMIN_PASS || 'sanskriti2026';
+    const validAdmins = [
+        {
+            user: process.env.ADMIN_USER || 'admin',
+            pass: process.env.ADMIN_PASS || 'sanskriti2026'
+        }
+    ];
 
-    if (user === expectedUser && pass === expectedPass) {
+    if (process.env.ADMIN_USER_2 && process.env.ADMIN_PASS_2) {
+        validAdmins.push({
+            user: process.env.ADMIN_USER_2,
+            pass: process.env.ADMIN_PASS_2
+        });
+    }
+
+    const isAuthorized = validAdmins.some(
+        cred => user === cred.user && pass === cred.pass
+    );
+
+    if (isAuthorized) {
         next();
     } else {
         res.setHeader('WWW-Authenticate', 'Basic realm="Admin Portal"');

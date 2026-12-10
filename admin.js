@@ -9,6 +9,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const imagePreviewStrip = document.getElementById('imagePreviewStrip');
     const priceInput = document.getElementById('price');
     const pricePreview = document.getElementById('pricePreview');
+    const colorFamilySelect = document.getElementById('colorFamily');
+    const customColorInput = document.getElementById('customColorFamily');
     const inventorySearch = document.getElementById('inventorySearch');
     const filterCollectionSelect = document.getElementById('filterCollectionSelect');
     const refreshInventoryBtn = document.getElementById('refreshInventoryBtn');
@@ -90,6 +92,19 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // Toggle Custom Color Input
+    colorFamilySelect.addEventListener('change', () => {
+        if (colorFamilySelect.value === '__custom__') {
+            customColorInput.style.display = 'block';
+            customColorInput.required = true;
+            customColorInput.focus();
+        } else {
+            customColorInput.style.display = 'none';
+            customColorInput.required = false;
+            customColorInput.value = '';
+        }
+    });
+
     // Reset Form
     const resetForm = () => {
         uploadForm.reset();
@@ -100,6 +115,9 @@ document.addEventListener('DOMContentLoaded', () => {
         imagePreviewStrip.innerHTML = '';
         pricePreview.textContent = '';
         imagesInput.required = true;
+        customColorInput.style.display = 'none';
+        customColorInput.required = false;
+        customColorInput.value = '';
     };
 
     cancelBtn.addEventListener('click', resetForm);
@@ -221,12 +239,22 @@ document.addEventListener('DOMContentLoaded', () => {
         const rawPrice = priceInput.value;
         const normalizedPrice = formatAdminPrice(rawPrice);
 
+        const selectedColor = colorFamilySelect.value === '__custom__'
+            ? customColorInput.value.trim()
+            : colorFamilySelect.value;
+
+        if (!selectedColor) {
+            showToast('Please enter a color name', 'error');
+            customColorInput.focus();
+            return;
+        }
+
         const formData = new FormData();
         formData.append('title', document.getElementById('title').value.trim());
         formData.append('desc', document.getElementById('desc').value.trim());
         formData.append('price', normalizedPrice);
         formData.append('collectionType', document.getElementById('collectionType').value);
-        formData.append('colorFamily', document.getElementById('colorFamily').value);
+        formData.append('colorFamily', selectedColor);
         formData.append('priceRange', document.getElementById('priceRange').value);
         formData.append('pattern', document.getElementById('pattern').value);
 
@@ -280,7 +308,22 @@ document.addEventListener('DOMContentLoaded', () => {
             const colSelect = document.getElementById('collectionType');
             colSelect.value = (product.collectionType === 'Katan Silk') ? 'Banarasi Silk' : product.collectionType;
         }
-        if (product.colorFamily) document.getElementById('colorFamily').value = product.colorFamily;
+        if (product.colorFamily) {
+            const hasOption = Array.from(colorFamilySelect.options).some(
+                opt => opt.value !== '__custom__' && opt.value === product.colorFamily
+            );
+            if (hasOption) {
+                colorFamilySelect.value = product.colorFamily;
+                customColorInput.style.display = 'none';
+                customColorInput.required = false;
+                customColorInput.value = '';
+            } else {
+                colorFamilySelect.value = '__custom__';
+                customColorInput.style.display = 'block';
+                customColorInput.required = true;
+                customColorInput.value = product.colorFamily;
+            }
+        }
         if (product.priceRange) {
             const prSelect = document.getElementById('priceRange');
             if (product.priceRange.includes('AED')) {
