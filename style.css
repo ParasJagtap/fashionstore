@@ -1663,6 +1663,91 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   font-size: 0.95rem;
 }
 .contact-detail i { color: var(--color-accent); font-size: 1.1rem; width: 20px; }
+.location-pin-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(201, 168, 76, 0.25);
+  background:
+    linear-gradient(rgba(201, 168, 76, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201, 168, 76, 0.06) 1px, transparent 1px),
+    radial-gradient(circle at 22px 50%, rgba(201, 168, 76, 0.16), transparent 55%),
+    rgba(255, 255, 255, 0.03);
+  background-size: 18px 18px, 18px 18px, 100% 100%, 100% 100%;
+  text-decoration: none;
+  color: var(--color-text-light);
+  transition: all 0.3s ease;
+  max-width: 420px;
+}
+a.location-pin-card:hover {
+  border-color: var(--color-accent);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(201, 168, 76, 0.15);
+  background-color: rgba(201, 168, 76, 0.06);
+}
+.pin-badge {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(201, 168, 76, 0.14);
+  border: 1px solid rgba(201, 168, 76, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.pin-badge i {
+  width: auto;
+  color: var(--color-accent);
+  font-size: 1.05rem;
+}
+a.location-pin-card .pin-badge::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 168, 76, 0.4);
+  animation: pinPulse 2.2s infinite;
+}
+@keyframes pinPulse {
+  0% { transform: scale(0.95); opacity: 0.7; }
+  70% { transform: scale(1.22); opacity: 0; }
+  100% { transform: scale(1.22); opacity: 0; }
+}
+.pin-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+.pin-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-accent-light);
+  letter-spacing: 0.3px;
+}
+.pin-sub {
+  font-size: 0.78rem;
+  color: rgba(245, 240, 232, 0.65);
+}
+.pin-arrow {
+  color: var(--color-accent);
+  font-size: 0.85rem;
+  opacity: 0.85;
+  transition: transform 0.25s ease;
+}
+a.location-pin-card:hover .pin-arrow {
+  transform: translate(2px, -2px);
+}
+.location-pin-card.is-pending {
+  opacity: 0.72;
+  cursor: default;
+  border-style: dashed;
+}
 .social-links {
   display: flex; gap: 16px; margin-top: 28px;
 }
