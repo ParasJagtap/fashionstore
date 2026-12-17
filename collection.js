@@ -320,7 +320,7 @@ document.addEventListener('DOMContentLoaded', () => {
               </div>
               <div class="card-info">
                 <h3 class="card-title">${p.title}</h3>
-                <p class="card-desc" style="color:rgba(245,240,232,0.6); font-size:0.8rem; margin-bottom:4px;">
+                <p class="card-desc">
                   ${p.collectionType || ''} | ${p.colorFamily || ''} | ${p.pattern || ''}
                 </p>
                 <p class="card-price">${displayPrice}</p>
